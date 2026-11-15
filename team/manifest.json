@@ -1,8 +1,8 @@
 {
   "pack": "multi-agent-claude",
   "platform": "Claude Code",
-  "version": "1.0.0",
-  "charter": "CLAUDE.md",
+  "version": "1.1.0",
+  "charter": ".claude/skills/team-protocol/SKILL.md",
   "generated_from": "multi-agent (DeepSeek Harness pack) v1.0.0",
   "roles": [
     {

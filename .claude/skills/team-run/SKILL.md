@@ -1,6 +1,8 @@
 ---
-description: Charter and run a multi-agent team task
+name: team-run
+description: Charter and run a supervised multi-agent team task. Use only when the user explicitly asks for a team run.
 argument-hint: <what to build or investigate> [tier]
+disable-model-invocation: true
 ---
 
 Run this as a supervised team task: $ARGUMENTS
