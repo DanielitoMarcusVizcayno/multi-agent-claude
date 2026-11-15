@@ -44,10 +44,18 @@ Performed on Linux with Node 22 and Claude Code 2.1.325:
   listing contained all 20 agents and all 30 skills.
 - `node legacy/team-v1/scripts/validate.mjs`: passed after the move.
 
+Performed by GitHub Actions on the release commit (run 43682103483), on `windows-latest`,
+`macos-latest`, and `ubuntu-latest`:
+
+- Static validator: passed on all three.
+- Installer round trip under PowerShell 7: passed on all three.
+- Installer round trip under Windows PowerShell 5.1: passed on Windows.
+- Installer round trip under bash: passed on macOS and Ubuntu.
+
 Not verified:
 
-- Windows and macOS: not run locally. They are exercised by the GitHub Actions workflow; check the
-  Actions tab for the result of the release commit.
+- Installation into a real, populated user configuration folder on Windows or macOS. The tests use
+  a temporary folder with simulated existing files.
 - That the rules file is loaded into a live session. The session used for the live load check had
   no credentials, so no prompt could be sent.
 - Model behavior: whether Claude selects the intended agent or skill for a given request.
