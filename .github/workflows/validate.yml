@@ -1,0 +1,39 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Static validation
+        run: node scripts/validate.mjs
+
+      - name: Legacy pack validation
+        if: runner.os == 'Linux'
+        run: node legacy/team-v1/scripts/validate.mjs
+
+      - name: Installer round trip (bash)
+        if: runner.os != 'Windows'
+        run: bash scripts/test-install.sh
+
+      - name: Installer round trip (PowerShell 7)
+        shell: pwsh
+        run: ./scripts/test-install.ps1
+
+      - name: Installer round trip (Windows PowerShell 5.1)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./scripts/test-install.ps1
